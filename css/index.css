@@ -96,7 +96,7 @@
   padding:15px
 }
 
-.film-frame video {
+.film-frame .logo-motion {
   width:100%;
   aspect-ratio:16/9;
   display:block;
@@ -283,16 +283,35 @@
   letter-spacing:-.04em
 }
 
-.ticker div {
-  width:max-content;
-  animation:marquee 20s linear infinite
+/* INFINITE TICKER — two identical groups */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: seamlessTicker 30s linear infinite;
+  will-change: transform;
 }
 
-@keyframes marquee {
-  to {
-    transform:translateX(-50%)
-  }
+.ticker-group {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 100vw;
+  justify-content: space-around;
+  gap: 0;
+}
 
+.ticker-group span {
+  flex: 0 0 auto;
+  padding-right: .25em;
+}
+
+@keyframes seamlessTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
 }
 
 @media(max-width:850px) {
@@ -360,3 +379,42 @@
 /* Album sleeve motif: thin parallel rules rather than extra ornaments. */
 .tile-lines { background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(24,24,24,.22) 20px 22px); }
 .film-frame { border:1px solid #665947; }
+
+/* LOGO MEDIA SWITCH */
+.logo-motion[hidden] { display: none !important; }
+img.logo-motion { height: auto; object-fit: contain; }
+
+
+/* Clean Logo Animation */
+
+.film-frame {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  align-self: center;
+  display: block;
+}
+
+.film-frame::before,
+.film-frame::after {
+  display: none;
+}
+
+.film-frame .logo-motion {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.film-frame small {
+  display: none;
+}

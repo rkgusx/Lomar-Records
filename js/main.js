@@ -49,3 +49,14 @@ document.querySelectorAll('dialog').forEach((dialog) => {
     if (event.target === dialog) dialog.close();
   });
 });
+
+// 06. MERCH IMAGE GALLERY
+document.querySelectorAll('.gallery-thumb').forEach(button => {
+  button.addEventListener('click', () => {
+    const product = button.closest('.product');
+    const main = product.querySelector('.product-main');
+    main.src = button.dataset.image;
+    main.alt = product.querySelector('h2').textContent + ' — ' + button.getAttribute('aria-label');
+    product.querySelectorAll('.gallery-thumb').forEach(thumb => thumb.setAttribute('aria-pressed', String(thumb === button)));
+  });
+});

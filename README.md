@@ -18,3 +18,11 @@ Place your photographs in `images/` and use `../images/filename.jpg` in the HTML
 
 ## Notes
 Shows and merch entries are conceptual placeholders, not real booking or checkout. Social links point to the platform home pages until replaced.
+
+
+## Media update / replace your exports
+- Instagram: replace media/instagram-post.mp4 (already updated).
+- Posters: replace media/poster-01.gif, poster-02.gif, poster-03.gif with your animated originals. No HTML changes needed.
+- Logo: replace media/logo-ident.gif with your animated original. In html/index.html and html/about.html, search LOGO GIF, remove `hidden` from the img tag and add `hidden` to the video tag. The old MP4 is visible by default because the uploaded logo is a black still.
+- Uploaded GIFs were actually single-frame PNGs; poster placeholders were converted to valid static GIF files.
+- All event listings are fictional.

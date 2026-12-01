@@ -73,7 +73,7 @@
   padding:80px 4%
 }
 
-.about-video video {
+.about-video .logo-motion {
   display:block;
   width:100%;
   margin-top:30px;
@@ -119,3 +119,7 @@
    ABOUT | retro-modern refinement, original layout preserved
    ========================================================== */
 .heritage-section { position:relative; }
+
+/* LOGO MEDIA SWITCH */
+.logo-motion[hidden] { display: none !important; }
+img.logo-motion { height: auto; object-fit: contain; }

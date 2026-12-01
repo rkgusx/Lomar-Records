@@ -191,3 +191,15 @@
    SHOP | retro-modern refinement, original layout preserved
    ========================================================== */
 .heritage-section { position:relative; }
+
+/* 05. MERCH PRODUCT PHOTOGRAPHY & GALLERY */
+.product-visual { aspect-ratio: 4/3; background: #e7e7e7; }
+.product-main { width:100%; height:100%; object-fit:contain; display:block; }
+.gallery-thumbs { display:flex; gap:8px; margin-top:10px; }
+.gallery-thumb { width:72px; aspect-ratio:4/3; padding:0; border:1px solid transparent; background:#e7e7e7; cursor:pointer; }
+.gallery-thumb[aria-pressed="true"] { border:2px solid var(--orange); }
+.gallery-thumb img { width:100%; height:100%; object-fit:contain; display:block; }
+.product-category { font-size:11px; font-weight:700; letter-spacing:.08em; }
+.product-description { font-size:14px; line-height:1.5; margin:12px 0 20px; }
+.product { display:flex; flex-direction:column; }
+.product-button { margin-top:auto; align-self:flex-start; }
